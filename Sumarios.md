@@ -13,6 +13,6 @@ _09-09-2019_
 ***
 * Introdução ao ambiente de programação em Kotlin
 * [Compilador Kotlin de linha de comando (`kotlinc`)](https://kotlinlang.org/docs/tutorials/command-line.html)
-* JVM como ambiente de execução
+* Modelo de execução sobre a JVM
 * Exercícios: [Kotlin Koans](https://play.kotlinlang.org/koans/) 
 
