@@ -1,6 +1,8 @@
 **Aulas**:
 * _09-09-2019_ - [Aula 01 - Apresentação](#aula-01)
 * _11-09-2019_ - [Aula 02 - Kotlin](#aula-02)
+* _16-09-2019_ - Aula 03 - Kotlin - laboratório
+* _16-09-2019_ - Aula 04 - Kotlin - laboratório
 
 ---
 
