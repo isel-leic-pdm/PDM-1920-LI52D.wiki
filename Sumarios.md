@@ -3,6 +3,7 @@
 * _11-09-2019_ - [Aula 02 - Kotlin](#aula-02)
 * _16-09-2019_ - Aula 03 - Kotlin - laboratório
 * _16-09-2019_ - Aula 04 - Kotlin - laboratório
+* _23-09-2019_ - [Aula 05 - Android Intro](#aula-05)
 
 ---
 
@@ -32,8 +33,34 @@ _09-09-2019_
 * _Function references_ - `::` like Java
 * SAM (_Single Abstract Method_) compatível com lambda 
 * _read-only_ (e.g. `listOf()`, `setOf`) `<vs>` _mutable collections_ (e.g. `mutableListOf`, `mutableSetOf`)
-
 ***
-
 * `?` for _Nullable_ -- `val variable: Type? = value`
 * `?.` -- _safe call_ -- access member only if not `null`. Otherwise returns null.
+
+## <a name="aula-05">Aula 05 - Android Intro</a>
+
+* Resolução do [TPC 2](https://github.com/isel-leic-pdm/PDM-1920-LI52D/wiki/Tpc#tpc-02----kotlin)
+***
+* _Basic parts_: Manifest, Main Activity e Gradle build;
+* `Activity`: _UI Component_ (subclasse de `Context`)
+* `Activity`: 
+  * **visual** + **comportamento**
+  * visual (`src/main/res/layout/...xml`) + comportamento (`src/main/java`)
+  * Analogia ao _front-end_ Web: visual (HTML e CSS) + comportamento (Javascript)
+* `Activity` -- ciclo de vida, i.e. `Created`, `Started` (visível), `Resumed` (primeiro plano), `Paused`, `Stopped`, etc;
+* `Activity` -- métodos "gancho", i.e. `onCreated()`, `onStarted()`, etc
+
+## <a name="aula-06">Aula 06 - Android LifeCycle</a>
+
+* _Actvities_ sao iniciadas por instâncias de `Intent`
+* `Intent`: 
+  * mensagem assíncrona; 
+  * ligação entre componentes (e.g. _Activities_)
+* _Main Activity_ `<--` `intent.action.MAIN`
+* UI = _Layouts_ + _Widgets_:
+  * _Layouts_ = `ViewGroup` objects = _widget containers_
+  * _Widgets_ = `View objects` = UI components e.g. botões, caixas de texto, etc
+* `ConstraintLayout`
+* _Android Studio Layout Editor_ `--->` `activity_...xml`
+* `R` - classe gerada dinamicamente com constantes dos identificadores (e.g. `R.id.buttonSend`)
+* Eventos e _Listeners_
