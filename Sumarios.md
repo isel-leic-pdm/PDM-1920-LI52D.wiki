@@ -4,7 +4,7 @@
 * _16-09-2019_ - Aula 03 - Kotlin - laboratório
 * _16-09-2019_ - Aula 04 - Kotlin - laboratório
 * _23-09-2019_ - [Aula 05 - Android Intro](#aula-05)
-
+* _23-09-2019_ - [Aula 06 - Android LifeCycle](#aula-06)
 ---
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
