@@ -5,6 +5,8 @@
 * _16-09-2019_ - Aula 04 - Kotlin - laboratório
 * _23-09-2019_ - [Aula 05 - Android Intro](#aula-05)
 * _23-09-2019_ - [Aula 06 - Android LifeCycle](#aula-06)
+* _30-09-2019_ - [Aula 07 - Eventos e _Listeners_](#aula-07)
+* _30-09-2019_ - [Aula 08 - _Custom Views_](#aula-08)
 ---
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
@@ -82,7 +84,7 @@ _09-09-2019_
   * `myLifecycleOwner.getLifecycle().addObserver(MyObserver())`
   * e.g. `@OnLifecycleEvent(Lifecycle.Event.ON_START)`
 
-## <a name="aula-07">Aula 08 - _Custom Views_</a>
+## <a name="aula-08">Aula 08 - _Custom Views_</a>
 
 * _Custom Views_:
   * `constructor(context: Context, attrs: AttributeSet)`
