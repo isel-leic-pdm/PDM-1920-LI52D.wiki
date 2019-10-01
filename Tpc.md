@@ -23,3 +23,7 @@ Exemplos:
 * A expressão `* 3 4 + 4` dá 12. A avaliação termina com `* 3 4`. Se por outro lado tivéssemos. `+ * 3 4 4` daria 16 `<=>` `(3 x 4) + 4`.
 
 
+## <a name="tpc-03">TPC 03 -- Android -- _Custom View_</a> ##
+
+Identificar na aplicação [Sketcher App](https://github.com/isel-leic-pdm/PDM-1920-LI52D/tree/master/aula08-custom-view-sketcher/app/src/main/java/org/isel/pdm) a instrução em falta (num componente gráfico)
+de modo a que a UI seja actualizada em resposta da interacção com utilizador.

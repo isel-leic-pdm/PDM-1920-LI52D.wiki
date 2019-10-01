@@ -63,4 +63,43 @@ _09-09-2019_
 * `ConstraintLayout`
 * _Android Studio Layout Editor_ `--->` `activity_...xml`
 * `R` - classe gerada dinamicamente com constantes dos identificadores (e.g. `R.id.buttonSend`)
-* Eventos e _Listeners_
+
+## <a name="aula-07">Aula 07 - Eventos e _Listeners_</a>
+
+* Eventos e _Listeners_ -- `view.setOnClickListener(View -> Unit)`
+* `findViewById(@IdRes int id)`
+* `Intent` - representa uma mensagem assíncrona; ligação entre componentes (e.g. _Activities_)
+   * e.g. `Intent(this, DisplayMessageActivity::class.java)`:
+   * _Exlicit_: identifica o tipo da actividade a ser instanciada (`DisplayMessageActivity::class.java`)
+   * `putExtra(key, value)` e `getStringExtra(key)`
+* `startActivity(intent)`
+* _Android Manifest_: `android:parentActivityName` `-->` navegação
+* `Activity`: ciclo de vida
+* _demo_: _logging lifecycle state transitions_ e.g. `override fun onStart(){...}`
+* Intercalação entre estados de _activities_ da mesma App.
+* _Lifecycle-Aware Components_ : 
+  * `LifecycleOwner` `---->` `LifecycleObserver`
+  * `myLifecycleOwner.getLifecycle().addObserver(MyObserver())`
+  * e.g. `@OnLifecycleEvent(Lifecycle.Event.ON_START)`
+
+## <a name="aula-07">Aula 08 - _Custom Views_</a>
+
+* _Custom Views_:
+  * `constructor(context: Context, attrs: AttributeSet)`
+  * _custom drawing_: `onDraw(canvas: Canvas)` e `Paint`
+  * _interaction_: `override fun onTouchEvent(event: MotionEvent)`
+* Concepção da app `Sketcher`:
+  * `SketcherView` `--->*` `Line`  `--->*` `XyPair`
+* Implementação de `SketcherView`:
+
+```kotlin
+val lines : MutableList<Line> = mutableListOf()
+var curr : Line? = null
+
+override fun onDraw(canvas: Canvas) = lines.forEach { it.draw(canvas) }
+override fun onTouchEvent(event: MotionEvent): Boolean { ... }
+```
+
+* **TPC**: Identificar a instrução em falta para que a UI seja actualizada em
+resposta da interacção com utilizador.
+
