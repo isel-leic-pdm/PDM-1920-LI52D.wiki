@@ -7,6 +7,8 @@
 * _23-09-2019_ - [Aula 06 - Android LifeCycle](#aula-06)
 * _30-09-2019_ - [Aula 07 - Eventos e _Listeners_](#aula-07)
 * _30-09-2019_ - [Aula 08 - _Custom Views_](#aula-08)
+* _02-10-2019_ - [Aula 09 - `onSaveInstanceState` e `Serializable` e `Parcelable`](#aula-09)
+
 ---
 
 ## <a name="aula-01">Aula 01 - Apresentação</a>
@@ -101,7 +103,24 @@ var curr : Line? = null
 override fun onDraw(canvas: Canvas) = lines.forEach { it.draw(canvas) }
 override fun onTouchEvent(event: MotionEvent): Boolean { ... }
 ```
-
+***
 * **TPC**: Identificar a instrução em falta para que a UI seja actualizada em
 resposta da interacção com utilizador.
 
+## <a name="aula-08">Aula 09 - `onSaveInstanceState` e `Serializable` e `Parcelable`</a>
+
+* `Activity` -- `onSaveInstanceState(Bundle)` e `onRestoreInstanceState(Bundle)`
+* `Bundle`:
+   * Pares chave--valor
+   * `put<Primitive>` ou `put<Primitive>Array`
+   * Instâncias de tipos complexos `=>` `Serializable` !!! Atenção aos custos !!!
+      * Alternativa `Parcelable`
+* Implementar `Serializable` em `Line` e `XyPair`
+* `View` -- `onSaveInstanceState(): Parcelable` e `onRestoreInstanceState(state: Parcelable)`
+* Implementar `Parcelable` em `Line` e `XyPair`: 
+   * `writeToParcel(dest: Parcel) : T`
+   * `Parcelable.Creator<T>` `::` `createFromParcel(source: Parcel) : T`
+   * `Parcelable.Creator<T>` `::` `newArray(int size) : Array<T>`
+***
+* **TPC**: Completar a implementação de `Parcelable` em `Line`. Substituir `Serializable`
+por `Parcelable` em `on<Save|Restores>InstanceState`

@@ -27,3 +27,8 @@ Exemplos:
 
 Identificar na aplicação [Sketcher App](https://github.com/isel-leic-pdm/PDM-1920-LI52D/tree/master/aula08-custom-view-sketcher/app/src/main/java/org/isel/pdm) a instrução em falta (num componente gráfico)
 de modo a que a UI seja actualizada em resposta da interacção com utilizador.
+
+## <a name="tpc-04">TPC 04 -- `Parcelable`</a> ##
+
+Completar a implementação de `Parcelable` em `Line`. Substituir `Serializable`
+por `Parcelable` em `on<Save|Restores>InstanceState`
