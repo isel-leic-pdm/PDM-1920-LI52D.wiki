@@ -107,7 +107,7 @@ override fun onTouchEvent(event: MotionEvent): Boolean { ... }
 * **TPC**: Identificar a instrução em falta para que a UI seja actualizada em
 resposta da interacção com utilizador.
 
-## <a name="aula-08">Aula 09 - `onSaveInstanceState` e `Serializable` e `Parcelable`</a>
+## <a name="aula-09">Aula 09 - `onSaveInstanceState` e `Serializable` e `Parcelable`</a>
 
 * `Activity` -- `onSaveInstanceState(Bundle)` e `onRestoreInstanceState(Bundle)`
 * `Bundle`:

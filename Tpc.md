@@ -30,5 +30,9 @@ de modo a que a UI seja actualizada em resposta da interacção com utilizador.
 
 ## <a name="tpc-04">TPC 04 -- `Parcelable`</a> ##
 
-Completar a implementação de `Parcelable` em `Line`. Substituir `Serializable`
-por `Parcelable` em `on<Save|Restores>InstanceState`
+Completar a implementação de `Parcelable` em `Line`. 
+
+1. Substituir `Serializable` por `Parcelable` em `on<Save|Restores>InstanceState`.
+
+2. Fazer uma implementação que não faça uso de _type arrays_ (i.e. `Array<>`) intermédios
+na parcelização e vice-versa.
