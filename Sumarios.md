@@ -124,3 +124,24 @@ resposta da interacção com utilizador.
 ***
 * **TPC**: Completar a implementação de `Parcelable` em `Line`. Substituir `Serializable`
 por `Parcelable` em `on<Save|Restores>InstanceState`
+
+## <a name="aula-10">Aula 10 - `Parcelable`</a>
+
+* Implementação de `Parcelable`
+* Evitar a criação de um _array_ intermédio.
+* Teste unitário para a implementação de `Parcelable`
+* !!! Problema: obter uma instância real de `Parcel`? (depende da infra-estrutura Android)
+* Robolectric _framework_ -- ambiente Android para os testes unitários.
+
+## <a name="aula-11">Aula 11 - `ViewModel`</a>
+
+* `androidx.lifecycle:lifecycle-viewmodel-ktx:2.1.0`
+* Adicionar `ViewModel` a _sketcher_ app:
+  * `class SketcherModel : ViewModel()`
+  * Mover `lines` para `SketcherViewModel`
+* Transformação do desenho da aplicação `Sketcher` para `ViewModel`:
+  * `MainActivity` `--->1` `SketcherView` `---->*` `Line` `---->*` `XyPair`
+  * `MainActivity` `--->1` `SketcherView` `--->1` **`SketcherViewModel`** `---->*` `Line` `---->*` `XyPair`
+* `SketcherView` `--->1` **`SketcherViewModel`** através de:
+  * `ViewModelProviders.of(ctx)[SketcherModel::class.java]`
+  * Instância de `ViewModel` é gerida pela infra-estrutura.
