@@ -8,6 +8,11 @@
 * _30-09-2019_ - [Aula 07 - Eventos e _Listeners_](#aula-07)
 * _30-09-2019_ - [Aula 08 - _Custom Views_](#aula-08)
 * _02-10-2019_ - [Aula 09 - `onSaveInstanceState` e `Serializable` e `Parcelable`](#aula-09)
+* _07-10-2019_ - [Aula 10 - `Parcelable`](#aula-10)
+* _07-10-2019_ - [Aula 11 - `ViewModel`](#aula-11)
+
+
+
 
 ---
 
