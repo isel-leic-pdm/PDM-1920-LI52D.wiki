@@ -10,9 +10,7 @@
 * _02-10-2019_ - [Aula 09 - `onSaveInstanceState` e `Serializable` e `Parcelable`](#aula-09)
 * _07-10-2019_ - [Aula 10 - `Parcelable`](#aula-10)
 * _07-10-2019_ - [Aula 11 - `ViewModel`](#aula-11)
-
-
-
+* _07-10-2019_ - [Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`](#aula-12)
 
 ---
 
@@ -150,3 +148,34 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * `SketcherView` `--->1` **`SketcherViewModel`** através de:
   * `ViewModelProviders.of(ctx)[SketcherModel::class.java]`
   * Instância de `ViewModel` é gerida pela infra-estrutura.
+
+## <a name="aula-12">Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`</a>
+
+* `RecyclerView` --  1. _scrolling list_, 2. _large data sets_, 3. _data that frequently changes_
+* `RecyclerView`:
+   * _view holder object_:
+     * Um objecto por cada elemento visualizado
+     * Instância de `RecyclerView.ViewHolder`
+     * São instanciados apenas o número de _view holders_ necessários à UI
+   * _view holder objects_ -- geridos por _adapters_ -- instâncias de `RecyclerView.Adapter`.
+   * _adapter_ -- liga (_binds_) _view holders_ aos seus dados `--->` `onBindViewHolder()`
+* Imlementação de `RecyclerView.Adapter`:
+  * `class <Name> : RecyclerView.Adapter<ViewHolder_Name>()`
+  * `override fun getItemCount()` -- número de elementos na fonte de dados
+  * `override fun onBindViewHolder(holder ...)` -- atribui dados ao `holder`
+  * `override fun onCreateViewHolder(parent ... )`:
+    1. Obtém a `View` correspondente a um _layout_
+    2. _Inflate parent_ com a `View` do ponto 1.
+    3. Instancia e retorna um novo `ViewHolder`
+***
+* Implementação da App _GeniuZ_ para apresentação de informações da Last.fm Web API.
+* Implementação de `ArtistAdapter` e utilização com `RecyclerView`
+* `LayoutManager` e `FlowLayoutManager`
+***
+* Android HTTP framework envolve várias acções: 
+  1. Construção de um pedido HTTP
+  2. Execução
+  3. Obtenção da resposta
+  4. _Parsing_ _headers_ e _body_ e.g. JSON `=>` Objecto
+  5. Actualizar a UI.
+* Problema: operações de IO, _parsing_ e outro trabalho de _background_ não pode ocupar a _UI thread_
