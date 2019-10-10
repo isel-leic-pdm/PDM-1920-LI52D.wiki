@@ -152,6 +152,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 ## <a name="aula-12">Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`</a>
 
 * `RecyclerView` --  1. _scrolling list_, 2. _large data sets_, 3. _data that frequently changes_
+* Dependência _gradle_: `'androidx.recyclerview:recyclerview:1.0.0'`
 * `RecyclerView`:
    * _view holder object_:
      * Um objecto por cada elemento visualizado
@@ -169,7 +170,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
     3. Instancia e retorna um novo `ViewHolder`
 ***
 * Implementação da App _GeniuZ_ para apresentação de informações da Last.fm Web API.
-* Implementação de `ArtistAdapter` e utilização com `RecyclerView`
+* Utilização de `RecyclerView` com implementação de `ArtistAdapter` para dados só em memória (i.e. `Array<ArtistDto>`)
 * `LayoutManager` e `FlowLayoutManager`
 ***
 * Android HTTP framework envolve várias acções: 
@@ -178,4 +179,4 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
   3. Obtenção da resposta
   4. _Parsing_ _headers_ e _body_ e.g. JSON `=>` Objecto
   5. Actualizar a UI.
-* Problema: operações de IO, _parsing_ e outro trabalho de _background_ não pode ocupar a _UI thread_
+* Problema: operações de IO, _parsing_ ou qq trabalho de _background_ não pode ocupar a _UI thread_
