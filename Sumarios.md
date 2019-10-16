@@ -11,6 +11,9 @@
 * _07-10-2019_ - [Aula 10 - `Parcelable`](#aula-10)
 * _07-10-2019_ - [Aula 11 - `ViewModel`](#aula-11)
 * _07-10-2019_ - [Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`](#aula-12)
+* _14-10-2019_ - Aula 13 - Laboratorio
+* _14-10-2019_ - Aula 14 - Laboratorio
+* _16-10-2019_ - [Aula 15 - Android HTTP](#aula-16)
 
 ---
 
@@ -171,7 +174,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 ***
 * Implementação da App _GeniuZ_ para apresentação de informações da Last.fm Web API.
 * Utilização de `RecyclerView` com implementação de `ArtistAdapter` para dados só em memória (i.e. `Array<ArtistDto>`)
-* `LayoutManager` e `FlowLayoutManager`
+* `LayoutManager` e `LinearLayoutManager`
 ***
 * Android HTTP framework envolve várias acções: 
   1. Construção de um pedido HTTP
@@ -180,3 +183,31 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
   4. _Parsing_ _headers_ e _body_ e.g. JSON `=>` Objecto
   5. Actualizar a UI.
 * Problema: operações de IO, _parsing_ ou qq trabalho de _background_ não pode ocupar a _UI thread_
+
+## <a name="aula-15">Aula 15 - Android HTTP</a>
+
+* _App Resources_
+* Tipos de recursos por pasta, e.g. `layout`, `values`, etc.
+* Recursos alternativos `res/<resource_name>-<qualifier>` e.g. `res/values-pt/strings.xml`
+***
+* App _GeniuZ_ simulação de obtenção dos dados sobre `LastfmWebApiMock`
+* `RecyclerView.Adapter::notifyDataSetChanged()`
+* Introduzir `ViewModel` para manutenção de estado em reconfiguração
+***
+* Problema: operações de IO, _parsing_ ou qq trabalho de _background_ não pode ocupar a _UI thread_
+* Observar o resultado de executar IO na _main thread_:
+  * Exemplo: pedido HTTP bloqueante via `URL` (`LastfmWebApiBlocking`)
+  * [NetworkOnMainThreadException](https://developer.android.com/reference/android/os/NetworkOnMainThreadException)
+* Distinção entre idioma Sync _versus_ Async: 
+  * _Sync_: Resultado `=` Retorno do método `=>` Conclusão da execução do método
+  * _Async_: Resultado `!=` Retorno do método
+***
+* `'com.android.volley:volley:1.1.1'`
+* _Volley_ - biblioteca HTPT para Android:
+  * `RequestQueue` `---->*` `Request` 
+  * Gestão de _worker threads_
+  * Entrega a resposta de volta à _main thread_ ( `=>` actualização _safe_ da UI)
+* `Volley.newRequestQueue(context)`
+* `queue.add(request)`
+* `AndroidManifest.xml`: `<uses-permission android:name="android.permission.INTERNET" />`
+* Implementação de `LastfmWebApi` via _Volley_ com API baseada em _callbacks_
