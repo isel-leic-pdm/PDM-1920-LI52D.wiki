@@ -13,7 +13,9 @@
 * _07-10-2019_ - [Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`](#aula-12)
 * _14-10-2019_ - Aula 13 - Laboratorio
 * _14-10-2019_ - Aula 14 - Laboratorio
-* _16-10-2019_ - [Aula 15 - Android HTTP](#aula-16)
+* _16-10-2019_ - [Aula 15 - Android HTTP](#aula-15)
+* _21-10-2019_ - Aula 16 - Laboratorio
+* _21-10-2019_ - Aula 17 - Laboratorio
 
 ---
 
@@ -209,5 +211,6 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
   * Entrega a resposta de volta à _main thread_ ( `=>` actualização _safe_ da UI)
 * `Volley.newRequestQueue(context)`
 * `queue.add(request)`
+* `StringRequest(Request.Method,<url>,Response.Listener<String>,Response.ErrorListener)`
 * `AndroidManifest.xml`: `<uses-permission android:name="android.permission.INTERNET" />`
 * Implementação de `LastfmWebApi` via _Volley_ com API baseada em _callbacks_
