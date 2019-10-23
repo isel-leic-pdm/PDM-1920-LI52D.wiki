@@ -227,7 +227,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * `ViewModelProviders.of(this, LasftfmViewModelProviderFactory(application as GeniuzApp))`
 
 ***
-*!!!!! **Problema**: Processamento demorado do pedido HTTP na UI Thread impede a sua actualização (e.g. reconfiguração)
+* !!!!! **Problema**: Processamento demorado do pedido HTTP na UI Thread impede a sua actualização (e.g. reconfiguração)
 * _Asynchronous Task_ `=`
   * Computation that runs on a background thread 
   * `+` 
