@@ -1,8 +1,7 @@
 **Aulas**:
 * _09-09-2019_ - [Aula 01 - Apresentação](#aula-01)
 * _11-09-2019_ - [Aula 02 - Kotlin](#aula-02)
-* _16-09-2019_ - Aula 03 - Kotlin - laboratório
-* _16-09-2019_ - Aula 04 - Kotlin - laboratório
+* _16-09-2019_ - Aula 03 e 04 - Kotlin - laboratório
 * _23-09-2019_ - [Aula 05 - Android Intro](#aula-05)
 * _23-09-2019_ - [Aula 06 - Android LifeCycle](#aula-06)
 * _30-09-2019_ - [Aula 07 - Eventos e _Listeners_](#aula-07)
@@ -11,11 +10,10 @@
 * _07-10-2019_ - [Aula 10 - `Parcelable`](#aula-10)
 * _07-10-2019_ - [Aula 11 - `ViewModel`](#aula-11)
 * _07-10-2019_ - [Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`](#aula-12)
-* _14-10-2019_ - Aula 13 - Laboratorio
-* _14-10-2019_ - Aula 14 - Laboratorio
+* _14-10-2019_ - Aula 13 e 14 - Laboratorio
 * _16-10-2019_ - [Aula 15 - Android HTTP](#aula-15)
-* _21-10-2019_ - Aula 16 - Laboratorio
-* _21-10-2019_ - Aula 17 - Laboratorio
+* _21-10-2019_ - Aula 16 e 17 - Laboratorio
+* _23-10-2019_ - [Aula 18 - `ViewModelProvider.Factory` e `Application`](#aula-18)
 
 ---
 
@@ -214,3 +212,32 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * `StringRequest(Request.Method,<url>,Response.Listener<String>,Response.ErrorListener)`
 * `AndroidManifest.xml`: `<uses-permission android:name="android.permission.INTERNET" />`
 * Implementação de `LastfmWebApi` via _Volley_ com API baseada em _callbacks_
+
+## <a name="aula-18">Aula 18 - `ViewModelProvider.Factory` e `Application`</a>
+
+* !!!! **Problema**: Reconfiguração gera novo pedido HTTP na `AlbumsActivity`
+* _Refactoring_: mover a propriedade `LastfmWebApi` da `Activity` para o `ViewModel`
+* `Activity` `1 -----> 1` `ViewModel`
+* `Activity` `-->` `ViewModel` `-->` `LastfmWebApi`
+* `=>` `ArtistsViewModel` passa a ser instanciado por um `ViewModelProvider.Factory`
+  * e.g. `LasftfmViewModelProviderFactory`
+* `Application` -- Classe base para manter o estado global da aplicação.
+  * e.g `GeniuzApp` -- para manter uma instância de `LastfmWebApi`
+  * Manifesto: `<application android:name=".GeniuzApp"` ... />`
+* `ViewModelProviders.of(this, LasftfmViewModelProviderFactory(application as GeniuzApp))`
+
+***
+*!!!!! **Problema**: Processamento demorado do pedido HTTP na UI Thread impede a sua actualização (e.g. reconfiguração)
+* _Asynchronous Task_ `=`
+  * Computation that runs on a background thread 
+  * `+` 
+  * Result published on the UI thread. 
+* `AsyncTask<Params, Progress, Result>`:
+  * `doInBackground(args: vararg Params) : Result`
+  * `onProgressUpdate(progress: Progress)`
+  * `onPostExecute(result: Result)`
+* E.g. `MyAsyncTask().execute(arg1, arg2)`
+* Pedido HTTP com _parsing_ JSON em _background_ numa `AsyncTask`
+* E.g. `AsyncTask<String, Int, SearchDto>()`:
+  * `doInBackground(vararg resp: String): SearchDto`
+  * `onPostExecute(result: SearchDto) = onSuccess(result)`
