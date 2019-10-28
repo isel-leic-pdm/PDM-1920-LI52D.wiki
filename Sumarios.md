@@ -14,6 +14,7 @@
 * _16-10-2019_ - [Aula 15 - Android HTTP](#aula-15)
 * _21-10-2019_ - Aula 16 e 17 - Laboratorio
 * _23-10-2019_ - [Aula 18 - `ViewModelProvider.Factory` e `Application`](#aula-18)
+* _28-10-2019_ - [Aula 19 - `LiveData`](#aula-19)
 
 ---
 
@@ -229,9 +230,9 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 ***
 * !!!!! **Problema**: Processamento demorado do pedido HTTP na UI Thread impede a sua actualização (e.g. reconfiguração)
 * _Asynchronous Task_ `=`
-  * Computation that runs on a background thread 
+  * _Computation that runs on a background thread_
   * `+` 
-  * Result published on the UI thread. 
+  * _Result published on the UI thread._ 
 * `AsyncTask<Params, Progress, Result>`:
   * `doInBackground(args: vararg Params) : Result`
   * `onProgressUpdate(progress: Progress)`
@@ -241,3 +242,18 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * E.g. `AsyncTask<String, Int, SearchDto>()`:
   * `doInBackground(vararg resp: String): SearchDto`
   * `onPostExecute(result: SearchDto) = onSuccess(result)`
+
+## <a name="aula-19">Aula 19 - `LiveData`</a>
+
+* !!!! **Problema**: Reconfiguração no meio do Pedido HTTP `=>` _callback_ para `Activity` _destroyed_
+* Simular com `Thread.sleep(...)` na _background thread_ durante parsing da resposta HTTP:
+***
+* `LiveData`: UI `<->` Data
+* `LiveData` `---->*` `Observer`:
+   * _Active_ `Observer` `=>` lifecycle in `{ STARTED, RESUMED }`
+   * Só são notificados _active observers_
+   * `Observer` removido se `DESTROYED` 
+* `MutableLiveData<T>`: 
+  * `setValue(T)` e `getValue()`
+  * `observe(LifecycleOwner, Observer<T>)`
+  * `interface Observer<T> { void onChanged(T t);`
