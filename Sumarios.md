@@ -15,6 +15,8 @@
 * _21-10-2019_ - Aula 16 e 17 - Laboratorio
 * _23-10-2019_ - [Aula 18 - `ViewModelProvider.Factory` e `Application`](#aula-18)
 * _28-10-2019_ - [Aula 19 - `LiveData`](#aula-19)
+* _28-10-2019_ - Aula 20 - Laboratorio
+* _30-10-2019_ - [Aula 21 - _UI states_ e _Threading model_](#aula-21)
 
 ---
 
@@ -236,7 +238,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * `AsyncTask<Params, Progress, Result>`:
   * `doInBackground(args: vararg Params) : Result`
   * `onProgressUpdate(progress: Progress)`
-  * `onPostExecute(result: Result)`
+  * `onPostExecute(result: Result)` -- na UI _thread_
 * E.g. `MyAsyncTask().execute(arg1, arg2)`
 * Pedido HTTP com _parsing_ JSON em _background_ numa `AsyncTask`
 * E.g. `AsyncTask<String, Int, SearchDto>()`:
@@ -257,3 +259,29 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
   * `setValue(T)` e `getValue()`
   * `observe(LifecycleOwner, Observer<T>)`
   * `interface Observer<T> { void onChanged(T t);`
+
+## <a name="aula-21">Aula 21 - _UI states_ e _Threading model_</a>
+
+* [Saving UI States ](https://developer.android.com/topic/libraries/architecture/saving-states)
+* Coexixtir `ViewModel` com `saveInstanceState` e _intent extras bundle_
+* _intent extras bundle_ pode ser usado em vez de  _onSaveInstanceState() bundle_
+* `Activity::isChangingConfigurations()` -- detectar se Activity está em reconfiguaração.
+* Tornar `ArtistsViewModel` `Parcelable` e guardar apenas o nome do artista pesquisado.
+***
+* _UI thread_ ou _main thread_:
+  * Despachar eventos para a UI (e.g. `onTouchEvent`)
+  * Instanciar as _activities_
+  * NÃO pode ser bloqueada. 
+* _worker thread_ ou _backgroung thread_ (_BG thread_):
+  * NÃO pode manipular a UI
+* `LiveData` -- `setValue` -- só na _UI Thread_. Se chamado numa _BG thread__:
+   * `IllegalStateException: Cannot invoke setValue on a background thread`
+* `LiveData` -- `postValue`:
+   * pode ser chamado numa _BG thread_.
+   * submete uma tarefa à _main thread_ para actualização de `value`
+* Exemplo: `LastfmWebApi` recebe um callback `doInSucess` em vez de `onSucess`:
+   * `AsyncTask` não redifine `onPostExecute` e chama `doInSucess` na _BG thread_
+   * Callback passado a `doInSucess` tem que fazer `postValue` 
+<a href="https://raw.githubusercontent.com/wiki/isel-leic-pdm/PDM-1920-LI52D/LiveData_postValue.jpg" target="_blank">
+   <img src="LiveData_postValue.jpg" width="700px">
+</a>
