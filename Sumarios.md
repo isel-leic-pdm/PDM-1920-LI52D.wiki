@@ -265,7 +265,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * [Saving UI States ](https://developer.android.com/topic/libraries/architecture/saving-states)
 * Coexixtir `ViewModel` com `saveInstanceState` e _intent extras bundle_
 * _intent extras bundle_ pode ser usado em vez de  _onSaveInstanceState() bundle_
-* `Activity::isChangingConfigurations()` -- detectar se Activity está em reconfiguaração.
+* `Activity::isChangingConfigurations()` -- detectar se Activity está em reconfiguração.
 * Tornar `ArtistsViewModel` `Parcelable` e guardar apenas o nome do artista pesquisado.
 ***
 * _UI thread_ ou _main thread_:
