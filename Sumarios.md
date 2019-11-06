@@ -140,15 +140,7 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * Evitar a criação de um _array_ intermédio.
 * Teste unitário para a implementação de `Parcelable`
 * !!! Problema: obter uma instância real de `Parcel`? (depende da infra-estrutura Android)
-* Robolectric _framework_ -- ambiente Android para os testes unitários:
-   * gradle: `testImplementation 'org.robolectric:robolectric:4.3'`
-   * gradle: `android { testOptions { unitTests { includeAndroidResources = true }}}`
-   * _unit test_: `@RunWith(RobolectricTestRunner::class)`
-   * gradle: `testImplementation 'androidx.test:core:1.0.0'`
-     * `ApplicationProvider.getApplicationContext<Context>()`
-   *  ficheiro `robolectric.properties` na pasta `app/src/test/resources` com: `sdk=28`
-   * `testImplementation 'org.awaitility:awaitility-kotlin:4.0.1'`
-     * `await.pollInSameThread().until { flushForegroundThreadScheduler(); cf.isDone() }`
+* Robolectric _framework_ -- ambiente Android para os testes unitários.
 
 ## <a name="aula-11">Aula 11 - `ViewModel`</a>
 
