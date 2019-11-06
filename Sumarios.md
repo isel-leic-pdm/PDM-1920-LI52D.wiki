@@ -17,6 +17,8 @@
 * _28-10-2019_ - [Aula 19 - `LiveData`](#aula-19)
 * _28-10-2019_ - Aula 20 - Laboratorio
 * _30-10-2019_ - [Aula 21 - _UI states_ e _Threading model_](#aula-21)
+* _04-11-2019_ - Aula 22 e 23 - Avaliação do Trabalho 1
+* _06-11-2019_ - [Aula 24 - _Threading model_ e testes unitários](#aula-24)
 
 ---
 
@@ -285,3 +287,18 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 <a href="https://raw.githubusercontent.com/wiki/isel-leic-pdm/PDM-1920-LI52D/LiveData_postValue.jpg" target="_blank">
    <img src="LiveData_postValue.jpg" width="700px">
 </a>
+
+## <a name="aula-24">Aula 24 - _Threading model_ e testes unitários</a>
+
+* Robolectric _framework_ -- ambiente Android para os testes unitários:
+   * gradle: `testImplementation 'org.robolectric:robolectric:4.3'`
+   * gradle: `android { testOptions { unitTests { includeAndroidResources = true }}}`
+     * _unit test_: `@RunWith(RobolectricTestRunner::class)`
+     * `ctr = Robolectric.buildActivity(MainActivity::class.java).setup()`
+     * `ctr.get()` -- retorna a instância de `Activity` _resumed_
+   * gradle: `testImplementation 'androidx.test:core:1.0.0'`
+     * `ApplicationProvider.getApplicationContext<Context>()`
+   *  ficheiro `robolectric.properties` na pasta `app/src/test/resources` com: `sdk=28`
+* Implementação de um teste unitário para `ArtistsViewModel`
+* `testImplementation 'org.awaitility:awaitility-kotlin:4.0.1'`
+     * `await.pollInSameThread().until { flushForegroundThreadScheduler(); cf.isDone() }`
