@@ -10,15 +10,18 @@
 * _07-10-2019_ - [Aula 10 - `Parcelable`](#aula-10)
 * _07-10-2019_ - [Aula 11 - `ViewModel`](#aula-11)
 * _07-10-2019_ - [Aula 12 - `RecyclerView`, `ViewHolder` e `Adapter`](#aula-12)
-* _14-10-2019_ - Aula 13 e 14 - Laboratorio
+* _14-10-2019_ - Aula 13 e 14 - Laboratorio Trabalho 1
 * _16-10-2019_ - [Aula 15 - Android HTTP](#aula-15)
-* _21-10-2019_ - Aula 16 e 17 - Laboratorio
+* _21-10-2019_ - Aula 16 e 17 - Laboratorio Trabalho 1
 * _23-10-2019_ - [Aula 18 - `ViewModelProvider.Factory` e `Application`](#aula-18)
 * _28-10-2019_ - [Aula 19 - `LiveData`](#aula-19)
-* _28-10-2019_ - Aula 20 - Laboratorio
+* _28-10-2019_ - Aula 20 - Laboratorio Trabalho 1
 * _30-10-2019_ - [Aula 21 - _UI states_ e _Threading model_](#aula-21)
 * _04-11-2019_ - Aula 22 e 23 - Avaliação do Trabalho 1
 * _06-11-2019_ - [Aula 24 - _Threading model_ e testes unitários](#aula-24)
+* _11-11-2019_ - [Aula 25 - Room e DAO](#aula-25)
+* _11-11-2019_ - [Aula 26 - _Repository_ e `MediatorLiveData`](#aula-26)
+* _13-11-2019_ - Aula 27 - Laboratorio Trabalho 2
 
 ---
 
@@ -302,3 +305,36 @@ por `Parcelable` em `on<Save|Restores>InstanceState`
 * Implementação de um teste unitário para `ArtistsViewModel`
 * `testImplementation 'org.awaitility:awaitility-kotlin:4.0.1'`
      * `await.pollInSameThread().until { flushForegroundThreadScheduler(); cf.isDone() }`
+
+## <a name="aula-25">Aula 25 - Room e DAO</a>
+
+* DAO - _Data Access Object_
+* Outros padrões de acesso a dados: _Active Record_, _Data Mapper_, etc ([PEAA by Martin Fowler](https://martinfowler.com/eaaCatalog/))
+* SQLite DataBase
+* [ROOM](https://developer.android.com/training/data-storage/room): 
+  * Abstracção sobre o SQLite.
+  * Segue o idioma DAO.
+  * _use case_: _caching_ parcial de dados relevantes.
+  * conteúdos sincronizados automaticamente via `LiveData`
+* ROOM - `Database` -- ponte de acesso principal à aplicação.
+  * classe abstract anotada com `@Database` e que extende de `RoomDatabase`
+  * inclui uma lista de **entidades** (clases anotadas com `@Entity`)
+  * um método abstracto sem parâmetros que retorna um **DAO** (clases anotadas com `@Dao`)
+* A instância de `Database` é obtida em _runtime_ `Room.databaseBuilder()`
+* Teste unitário `ArtistDaoTest`
+* ROOM _dependencies_:
+```
+apply plugin: 'kotlin-kapt'
+...
+implementation "androidx.room:room-runtime:2.2.1"
+kapt "androidx.room:room-compiler:2.2.1"
+```
+
+## <a name="aula-26">Aula 26 - _Repository_ e `MediatorLiveData`</a>
+
+* Introdução do Repositório entre `ViewModel` e o _DAO_
+* Referência ao padrão [_Repository_](https://martinfowler.com/eaaCatalog/repository.html)
+* [Guide to app architecture](https://developer.android.com/jetpack/docs/guide)
+* Implementação de `ArtistRepository` e `ArtistRepositoryTest`
+* DAO com `@Insert(onConflict = OnConflictStrategy.REPLACE)`
+* Utilização de `MediatorLiveData` para actualização do `ViewModel`
