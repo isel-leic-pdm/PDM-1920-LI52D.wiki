@@ -338,3 +338,7 @@ kapt "androidx.room:room-compiler:2.2.1"
 * Implementação de `ArtistRepository` e `ArtistRepositoryTest`
 * DAO com `@Insert(onConflict = OnConflictStrategy.REPLACE)`
 * Utilização de `MediatorLiveData` para actualização do `ViewModel`
+
+<a href="https://raw.githubusercontent.com/wiki/isel-leic-pdm/PDM-1920-LI52D/MediatorLiveData.jpg" target="_blank">
+   <img src="MediatorLiveData.jpg" width="700px">
+</a>
