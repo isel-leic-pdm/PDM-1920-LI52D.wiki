@@ -22,6 +22,7 @@
 * _11-11-2019_ - [Aula 25 - Room e DAO](#aula-25)
 * _11-11-2019_ - [Aula 26 - _Repository_ e `MediatorLiveData`](#aula-26)
 * _13-11-2019_ - Aula 27 - Laboratorio Trabalho 2
+* _18-11-2019_ - [Aula 28 e 29 - Laboratorio Trabalho 2](#aula-28)
 
 ---
 
@@ -342,3 +343,33 @@ kapt "androidx.room:room-compiler:2.2.1"
 <a href="https://raw.githubusercontent.com/wiki/isel-leic-pdm/PDM-1920-LI52D/MediatorLiveData.jpg" target="_blank">
    <img src="MediatorLiveData.jpg" width="700px">
 </a>
+
+## <a name="aula-28">Aula 28 e 29 - Laboratorio Trabalho 2</a>
+
+* _Room Persistence Library_ `-->` `@Relation`
+* _automatically fetch relation entities_
+* `@Embedded` - permite propriedades aninhadas (_nested_)
+* `@Relation` - aplicado a propriedades de classes (não entidade _aka_ POJO)
+  * `parentColumn` -- chave primária nesta classe
+  * `entityColumn` -- chave estrangeira na entidade que refere esta classe
+* DAO: `@Query("SELECT * FROM artists") fun getAll(): LiveData<List<ArtistAlbums>>`
+```kotlin
+class ArtistAlbums (
+    @Embedded
+    var artist: Artist, // Embedded mbid primary key from Artist
+    @Relation(parentColumn = "mbid", entityColumn = "artistMbid")
+    var albums: List<Album> // Album with an artistMbid property
+)
+```
+***
+* _Paging library_
+* `PagedList` - _chunks of app's data, or pages_
+* `PagedList` `<---` `ViewModel` `--->` `DataSource.Factory` `--->` `DataSource` `--->` `fetch Albums`
+* e.g.:
+  1. `ViewModel`: `val albums : LiveData<PagedList<Album>> = AlbumDataSourceFactory(artistMbid).toLiveData(50)`
+  2. `class AlbumDataSourceFactory(val artisMbid: String): DataSource.Factory<Int, Album>()`
+  3. `class AlbumDataSource(val artistMbid: String) : PageKeyedDataSource<Int, Album>()`
+* UI: `RecyclerView` `--->` `PagedListAdapter` `--- observe -->` `adapter.submitList(it)` `<---- onChanged ----` `LiveData<PagedList<...>>`
+* Dependências: 
+  * `implementation "androidx.paging:paging-runtime:2.1.0"`
+  * `implementation "androidx.paging:paging-runtime-ktx:2.1.0"`
