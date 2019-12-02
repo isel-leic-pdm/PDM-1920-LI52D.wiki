@@ -23,6 +23,9 @@
 * _11-11-2019_ - [Aula 26 - _Repository_ e `MediatorLiveData`](#aula-26)
 * _13-11-2019_ - Aula 27 - Laboratorio Trabalho 2
 * _18-11-2019_ - [Aula 28 e 29 - Laboratorio Trabalho 2](#aula-28)
+* _20-11-2019_ - Aula 30 - Laboratorio Trabalho 2
+* _25-11-2019_ - Aula 31 e 32 - Laboratorio Trabalho 2
+* _27-11-2019_ - Aula 33 - Laboratorio Trabalho 2
 
 ---
 
