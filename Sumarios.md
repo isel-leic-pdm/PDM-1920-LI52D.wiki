@@ -26,6 +26,7 @@
 * _20-11-2019_ - Aula 30 - Laboratorio Trabalho 2
 * _25-11-2019_ - Aula 31 e 32 - Laboratorio Trabalho 2
 * _27-11-2019_ - Aula 33 - Laboratorio Trabalho 2
+Aula 34 - _Schedule background tasks_
 
 ---
 
@@ -376,3 +377,31 @@ class ArtistAlbums (
 * Dependências: 
   * `implementation "androidx.paging:paging-runtime:2.1.0"`
   * `implementation "androidx.paging:paging-runtime-ktx:2.1.0"`
+
+## <a name="aula-34">Aula 34 - _Schedule background tasks_</a>
+ 
+* Schedule tasks with WorkManager:
+  1. `Worker` - defines the _Background task_
+  2. `WorkRequest` -- defines _how_ and _when_ should be run: `OneTimeWorkRequest` or `PeriodicWorkRequest`
+  3. `WorkManager` --  schedules work
+```kotlin
+val request = OneTimeWorkRequestBuilder<MyWorkerClass>().build()
+WorkManager.getInstance(myContext).enqueue(request)
+```
+* `MyWorkerClass` extends the `Worker` class:
+  * `doWork()` -- run _synchronously_ on a _background_ thread
+  * `return Result.success()` -- finishes successfully
+  * `return Result.fail()`
+  * `return Result.retry()` -- needs to be retried
+
+## <a name="aula-35">Aula 35 - Notificações</a>
+
+**Setup** channel on Application: 
+1. `NotificationChannel(String CHANNEL_ID, name, importance)` -- create a notification channel
+2. `notificationManager.createNotificationChannel(channel)` -- register your app's notification channel
+
+**Build** and send the notification through the previous channel:
+1. `PendingIntent.getActivity (context,requestCode,intent,flags)` -- set the notification's tap action
+1. `NotificationCompat.Builder(context, CHANNEL_ID)...` -- set the notification content 
+1. `NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)`
+
