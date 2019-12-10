@@ -26,7 +26,10 @@
 * _20-11-2019_ - Aula 30 - Laboratorio Trabalho 2
 * _25-11-2019_ - Aula 31 e 32 - Laboratorio Trabalho 2
 * _27-11-2019_ - Aula 33 - Laboratorio Trabalho 2
-Aula 34 - _Schedule background tasks_
+* _02-12-2019_ - [Aula 34 - _Schedule background tasks_](#aula-34)
+* _02-12-2019_ - [Aula 35 - Notificações](#aula-35)
+* _04-12-2019_ - Aula 36 - Laboratorio Trabalho 3
+* _09-12-2019_ - Aula 37 e 38 - Laboratorio Trabalho 3
 
 ---
 
