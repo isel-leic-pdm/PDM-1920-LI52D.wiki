@@ -429,7 +429,7 @@ WorkManager.getInstance(myContext).enqueue(request)
 * `prepare()` `=>` _fetching_ and _decoding_ media `=>` DON'T do it on UI thread.
 * `prepareAsync()` `=>` when done `=>` `onPrepared()` of `OnPreparedListener`
 * Configuration: `MediaPlayer.setOnPreparedListener(MediaPlayer.OnPreparedListener)`
-* States: _Idle_ `->` _Initialized _ `->` _Prepared_ `->` _Started_ `->` _Stopped_ | _Paused_ | _PlaybackCompleted_
+* States: _Idle_ `->` _Initialized_ `->` _Prepared_ `->` _Started_ `->` _Stopped_ | _Paused_ | _PlaybackCompleted_
 * Releasing: `mediaPlayer?.release(); mediaPlayer = null`
 * If you don't release:
   * `W/MediaPlayer-JNI: MediaPlayer finalized without being released`
