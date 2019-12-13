@@ -30,6 +30,8 @@
 * _02-12-2019_ - [Aula 35 - Notificações](#aula-35)
 * _04-12-2019_ - Aula 36 - Laboratorio Trabalho 3
 * _09-12-2019_ - Aula 37 e 38 - Laboratorio Trabalho 3
+* _11-12-2019_ - [Aula 39 - `ContentProvider`, `MediaStore`, `MediaPlayer` and Permissions](#aula-39)
+
 
 ---
 
@@ -408,3 +410,44 @@ WorkManager.getInstance(myContext).enqueue(request)
 1. `NotificationCompat.Builder(context, CHANNEL_ID)...` -- set the notification content 
 1. `NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)`
 
+## <a name="aula-39">Aula 39 - `ContentProvider`, `MediaStore`, `MediaPlayer` and Permissions</a>
+
+
+* _Android Components_: `Service`, `Activity`, `BroadcastReceiver` or `ContentProvider`
+* `Service` - performs long-running operations in background with _NO user interface_.
+* `Service`:
+  * _Foreground_ --  noticeable to the user
+  * _Background_ -- e.g. `WorkManager` runs deferrable background work 
+  * _Bound_ -- it serves another application through IPC 
+* Like an `Activity` a `Service` runs a single thread.
+* When _Application_ = `Activity` + `Service` `=>` they share the "_main thread_"
+* Alternative `IntentService`  uses a worker thread.
+
+***
+
+* [MediaPlayer overview](https://developer.android.com/guide/topics/media/mediaplayer)
+* `prepare()` `=>` _fetching_ and _decoding_ media `=>` DON'T do it on UI thread.
+* `prepareAsync()` `=>` when done `=>` `onPrepared()` of `OnPreparedListener`
+* Configuration: `MediaPlayer.setOnPreparedListener(MediaPlayer.OnPreparedListener)`
+* States: _Idle_ `->` _Initialized _ `->` _Prepared_ `->` _Started_ `->` _Stopped_ | _Paused_ | _PlaybackCompleted_
+* Releasing: `mediaPlayer?.release(); mediaPlayer = null`
+* If you don't release:
+  * `W/MediaPlayer-JNI: MediaPlayer finalized without being released`
+
+***
+
+* [Data and file storage overview](https://developer.android.com/training/data-storage)
+* [Content provider basics](https://developer.android.com/guide/topics/providers/content-provider-basics)
+* `ContentProvider` `-->` `ContentResolver` `-->` `Cursor` 
+* `ContentProvider` e.g. [`MediaStore.Audio.Media.EXTERNAL_CONTENT_URI`](https://developer.android.com/training/data-storage/shared/media)
+```kotlin
+resolver  // ContentResolver
+  .query(MediaStore.... /* ContentProvider */, ...)
+  ?.use { cursor ->
+                while (cursor.moveToNext()) {
+                    val title = cursor.getString(0)
+                    val artist = cursor.getString(1)
+...
+```
+* `requestPermissions()` `-->` `Activity::onRequestPermissionsResult()`
+* [Request App Permissions](https://developer.android.com/training/permissions/requesting)
