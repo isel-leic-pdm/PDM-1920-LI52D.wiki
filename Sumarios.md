@@ -32,6 +32,7 @@
 * _09-12-2019_ - Aula 37 e 38 - Laboratorio Trabalho 3
 * _11-12-2019_ - [Aula 39 - `ContentProvider`, `MediaStore`, `MediaPlayer` and Permissions](#aula-39)
 * _16-12-2019_ - Aula 40 e 41 - Laboratorio Trabalho 3
+* _18-12-2019_ - [Aula 42 - _Foreground_ `Service`](#aula-42)
 
 ---
 
@@ -412,7 +413,6 @@ WorkManager.getInstance(myContext).enqueue(request)
 
 ## <a name="aula-39">Aula 39 - `ContentProvider`, `MediaStore`, `MediaPlayer` and Permissions</a>
 
-
 * _Android Components_: `Service`, `Activity`, `BroadcastReceiver` or `ContentProvider`
 * `Service` - performs long-running operations in background with _NO user interface_.
 * `Service`:
@@ -451,3 +451,17 @@ resolver  // ContentResolver
 ```
 * `requestPermissions()` `-->` `Activity::onRequestPermissionsResult()`
 * [Request App Permissions](https://developer.android.com/training/permissions/requesting)
+
+## <a name="aula-42">Aula 42 - _Foreground_ `Service`</a>
+
+* Demo play tracks from external storage:
+  1. Use `MediaPlayer` without `Service` => stops if it looses foreground
+  2. Use `MediaPlayer` in a `Service` => stops if the application is destroyed
+  2. Use `MediaPlayer` in a _foreground_ `Service` => doesn't stop  
+* `<manifest ... ><application ... ><service android:name=".TrackService" />..` 
+* _Component_ `->` `startService(Intent)` `->` `onStartCommand(Intent)`
+* _Component_ `->` `stopService(Intent)` `->` `onDestroy()`
+* _Component_ `->` `startForegroundService` _to run in Foreground_:
+  * `<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />`
+  * _Service_ must call `->` `startForeground(id, Notification)`
+    * otherwise: `Context.startForegroundService() did not then call Service.startForeground()`
