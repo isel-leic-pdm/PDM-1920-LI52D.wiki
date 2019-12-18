@@ -31,7 +31,7 @@
 * _04-12-2019_ - Aula 36 - Laboratorio Trabalho 3
 * _09-12-2019_ - Aula 37 e 38 - Laboratorio Trabalho 3
 * _11-12-2019_ - [Aula 39 - `ContentProvider`, `MediaStore`, `MediaPlayer` and Permissions](#aula-39)
-
+* _16-12-2019_ - Aula 40 e 41 - Laboratorio Trabalho 3
 
 ---
 
